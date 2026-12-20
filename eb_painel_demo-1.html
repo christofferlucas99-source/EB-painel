@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EB — Exército Brasileiro do Chavez</title>
+<style>
+:root{--bg:#07130f;--panel:#10221a;--panel2:#142b20;--line:#294535;--gold:#d8b65b;--text:#f4f5ed;--muted:#a9b7aa;--green:#244d35}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#183725 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;background:#081710dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.crest{width:42px;height:42px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900}
+.brand{font-weight:800;letter-spacing:.04em}.sub{font-size:12px;color:var(--muted)}
+.wrap{max-width:1100px;margin:auto;padding:26px 18px 60px}.hero{padding:25px 0 22px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.1;margin:10px 0}.hero p{color:var(--muted);max-width:650px;margin:0}
+.notice{border:1px solid #786332;background:#2a2515;color:#f4e6b8;padding:12px 14px;border-radius:12px;margin:18px 0;font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:6px 0 15px}nav button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;font-weight:650}nav button.active,.btn.primary{background:var(--green);border-color:#52775b}.btn.gold{background:var(--gold);color:#172116;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:17px}.stat{font-size:27px;font-weight:800;margin-top:5px}.muted{color:var(--muted);font-size:13px}.section{display:none}.section.active{display:block}.section h2{margin:8px 0 14px;font-size:22px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#081710;color:var(--text);font:inherit}textarea{min-height:90px;resize:vertical}.wide{max-width:560px}.table{width:100%;border-collapse:collapse;font-size:13px}.table td,.table th{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}.pill{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:99px;color:var(--gold);font-size:11px}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.wrap{padding-top:16px}.card{padding:15px}header{position:static}}
+</style>
+</head>
+<body>
+<header><div class="crest">EB</div><div><div class="brand">EXÉRCITO BRASILEIRO</div><div class="sub">Painel administrativo • Projeto Chavez</div></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Sistema de gestão • Roblox</div><h1>EB — Exército Brasileiro do Chavez</h1><p>Central de organização de treinamentos, aprovações e hierarquia do grupo.</p></section>
+<div class="notice"><strong>Protótipo demonstrativo:</strong> este site ainda não faz login Roblox nem altera patentes reais. Os registros abaixo ficam apenas neste navegador.</div>
+<nav aria-label="Navegação">
+<button class="active" data-tab="inicio">Visão geral</button><button data-tab="aprovar">Aprovar aluno</button><button data-tab="historico">Histórico</button><button data-tab="hierarquia">Hierarquia</button><button data-tab="config">Configurações</button>
+</nav>
+<section id="inicio" class="section active">
+<h2>Visão geral</h2>
+<div class="grid">
+<div class="card"><div class="muted">Grupo Roblox</div><div class="stat">33921133</div><div class="muted">ID configurado</div></div>
+<div class="card"><div class="muted">Aprovações nesta sessão</div><div class="stat" id="count">0</div><div class="muted">Registros locais de demonstração</div></div>
+<div class="card"><div class="muted">Conexão Roblox</div><div class="stat" style="font-size:20px">Pendente</div><div class="muted">Integração ainda não configurada</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Bem-vindo ao painel</h3><p class="muted">Use o menu para registrar uma aprovação de teste, consultar o histórico ou visualizar as informações básicas da hierarquia.</p><button class="btn primary" onclick="tab('aprovar')">Registrar aprovação de teste</button></div>
+</section>
+<section id="aprovar" class="section">
+<h2>Aprovar aluno</h2><div class="card wide"><p class="muted">Registre uma aprovação de demonstração após um treinamento. Isso não promove o jogador no Roblox.</p>
+<form id="approval">
+<div class="field"><label for="player">Nome de usuário Roblox do aluno</label><input id="player" required maxlength="30" placeholder="Ex.: Jogador123"></div>
+<div class="field"><label for="rank">Patente pretendida (registro de teste)</label><select id="rank" required><option value="">Selecione</option><option>Recruta</option><option>Soldado</option><option>Cabo</option><option>3º Sargento</option><option>2º Sargento</option><option>1º Sargento</option><option>Oficial</option></select></div>
+<div class="field"><label for="trainer">Instrutor responsável</label><input id="trainer" required maxlength="40" placeholder="Seu usuário Roblox"></div>
+<div class="field"><label for="notes">Observações</label><textarea id="notes" maxlength="300" placeholder="Opcional"></textarea></div>
+<button class="btn gold" type="submit">Salvar aprovação de teste</button>
+</form></div>
+</section>
+<section id="historico" class="section"><h2>Histórico</h2><div class="card"><div id="history" class="empty">Nenhuma aprovação registrada nesta sessão.</div></div></section>
+<section id="hierarquia" class="section"><h2>Hierarquia</h2><div class="card"><p class="muted">Estrutura ilustrativa. Os cargos oficiais devem ser conferidos diretamente no grupo Roblox.</p><table class="table"><thead><tr><th>Nível</th><th>Categoria</th><th>Status</th></tr></thead><tbody><tr><td>01</td><td>Praças</td><td><span class="pill">Referência</span></td></tr><tr><td>02</td><td>Graduados</td><td><span class="pill">Referência</span></td></tr><tr><td>03</td><td>Oficiais</td><td><span class="pill">Referência</span></td></tr><tr><td>04</td><td>Alto comando</td><td><span class="pill">Referência</span></td></tr></tbody></table></div></section>
+<section id="config" class="section"><h2>Configurações</h2><div class="card wide"><div class="field"><label>Nome do projeto</label><input value="EB — Exército Brasileiro do Chavez" readonly></div><div class="field"><label>ID do grupo Roblox</label><input value="33921133" readonly></div><div class="field"><label>Login Roblox</label><input value="Ainda não conectado" readonly></div><p class="muted">Nunca informe sua senha, cookie ou token Roblox neste painel. A futura conexão deverá usar o fluxo oficial de autorização Roblox e um servidor seguro.</p></div></section>
+<footer>EB — Exército Brasileiro do Chavez • Protótipo local<br>Este protótipo não representa um sistema oficial do Roblox nem executa mudanças no grupo.</footer>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+function tab(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
+tabs.forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+const records=[];
+document.getElementById('approval').addEventListener('submit',e=>{
+ e.preventDefault();
+ const r={player:document.getElementById('player').value.trim(),rank:document.getElementById('rank').value,trainer:document.getElementById('trainer').value.trim(),notes:document.getElementById('notes').value.trim(),date:new Date().toLocaleString('pt-BR')};
+ records.unshift(r);document.getElementById('count').textContent=records.length;
+ document.getElementById('history').className='';document.getElementById('history').innerHTML='';
+ const table=document.createElement('table');table.className='table';table.innerHTML='<thead><tr><th>Aluno</th><th>Patente de teste</th><th>Instrutor</th><th>Data</th></tr></thead>';
+ const body=document.createElement('tbody');
+ records.forEach(x=>{const tr=document.createElement('tr');[x.player,x.rank,x.trainer,x.date].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});
+ table.appendChild(body);document.getElementById('history').appendChild(table);
+ e.target.reset();tab('historico');
+});
+</script>
+</body></html>
